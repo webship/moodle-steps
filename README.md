@@ -2,6 +2,10 @@
 
 # moodle-steps
 
+<!-- links:start -->
+**Links:** [npm](https://www.npmjs.com/package/@webship-js/moodle-steps) · [GitHub](https://github.com/webship/moodle-steps) · [Issues](https://github.com/webship/moodle-steps/issues) · [Releases](https://github.com/webship/moodle-steps/releases) · [Docs](https://webship.co/docs/webship-js/2.0.x/moodle-step-definitions) · [Webship-js](https://webship.co/docs/webship-js/2.0.x)
+<!-- links:end -->
+
 Cucumber step definitions for testing Moodle learning sites with
 [webship-js](https://webship.co/docs/webship-js/2.0.x), a BDD browser automation
 harness built on Playwright and Cucumber-js.
@@ -182,8 +186,12 @@ Not tested: the platform's own tests (it has its own runner); completing a regis
 ## Install
 
 ```bash
-npm install --save-dev @webship-js/moodle-steps
+npm install --save-dev webship-js @webship-js/moodle-steps
 ```
+
+Then add its steps to `cucumber.js`, after those of webship-js, as in [From nothing to a green run](#from-nothing-to-a-green-run).
+
+In the [Webship Workspace](https://webship.co/docs/webship-workspace/1.0.x) (container-based, DDEV by default), the [`@webship.co/workspace-moodle`](https://webship.co/docs/webship-workspace/1.0.x/plugins/moodle) plugin builds a site and wires this pack into its tests: see [its Install section](https://github.com/webship/workspace-moodle#install).
 
 ## Quick start
 
@@ -273,6 +281,20 @@ this pack adds only what the platform decides.
   "Testing diary", but it lists "Basics quiz", "Class discussion".` with a hint
   on where to look; a request the browser cut (the network of the machine
   changed) says so instead of blaming the scenario.
+
+## Users and roles
+
+The accounts this suite signs in as, each with a real role of Moodle (the build makes them with its own tools).
+
+| User | Role in Moodle | What they can do |
+| --- | --- | --- |
+| `administrator` | site administrator | Everything |
+| `manager` | manager (system) | Courses and users, not site settings |
+| `teacher` | editingteacher | Edits a course, grades students |
+| `student` | student | Takes a course |
+| `student2` | (not enrolled) | Self-enrols with a key |
+
+Roles as Moodle documents them: https://docs.moodle.org/en/Standard_roles
 
 ## Accounts
 
